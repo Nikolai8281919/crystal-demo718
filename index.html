@@ -1,0 +1,166 @@
+<title>Crystal Clean — кабинет клиента</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product demo for a client and his wife
+   IDEA the client's personal cabinet in Crystal Clean, coloured by the crystal they have earned
+   PICTURE a large faceted crystal in the level colour with a progress ring to the next one
+   COLOUR white ground, ink #0f1b2d, brand teal #0e9fb3, level colour leads the hero
+   TYPE Manrope 800 display + Manrope text
+   LAYOUT laptop: crystal hero left, next order + stats right, tabs below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fa,#0c1218);--card:light-dark(#fff,#151d26);--ink:light-dark(#0f1b2d,#e9eef3);--mut:light-dark(#5d6b7b,#9aa8b6);--bd:light-dark(#e3e8ee,#26313d);--brand:#0e9fb3;--lv:#9fb3c2;--lv2:#e8eef2;--lvt:#0f1b2d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;color:var(--brand);margin-right:auto}
+.demo{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.demo button{border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 10px;font:600 13px Manrope,sans-serif;cursor:pointer}
+.demo button.on{background:var(--lv);color:var(--lvt);border-color:transparent}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;padding-block:22px}
+.lvcard{border-radius:28px;padding:26px;background:linear-gradient(150deg,var(--lv2),var(--lv));color:var(--lvt);display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;align-items:center;transition:background .6s;position:relative;overflow:hidden}
+.lvcard h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 10px}
+.lvcard .hi{font-weight:600;opacity:.85}
+.lvcard .disc{display:inline-block;background:rgba(255,255,255,.55);color:#0f1b2d;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px}
+.prog{margin-top:18px}.prog .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.45);overflow:hidden}.prog .bar i{display:block;height:100%;background:currentColor;border-radius:99px;transition:width .8s}
+.prog p{margin:8px 0 0;font-weight:600;font-size:14px}
+.gem{width:210px;height:210px}
+.gem svg{width:100%;height:100%;filter:drop-shadow(0 14px 22px rgba(0,0,0,.18))}
+.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px}
+.card h3{margin:0 0 10px;font-size:15px;color:var(--mut);font-weight:700}
+.next b{font-size:22px;display:block}.next .row{display:flex;gap:12px;align-items:center;margin-top:12px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font:700 14px Manrope,sans-serif;cursor:pointer;background:var(--brand);color:#fff}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--bd)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px}
+.stats b{font-size:24px;display:block;white-space:nowrap}.stats span{font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-top:6px}
+.tabs button{flex:none;border:0;background:transparent;color:var(--mut);font:700 15px Manrope,sans-serif;padding:10px 14px;border-radius:12px;cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--bd)}
+.pane{padding-block:16px 40px}
+.ord{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer}
+.ord .d{text-align:center;font-weight:800;line-height:1.1;width:52px}.ord .d small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+.ord .p{text-align:right;font-weight:800;white-space:nowrap}.ord .p s{color:var(--mut);font-weight:500;font-size:13px;display:block}
+.tag{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand)}
+.tag.done{background:color-mix(in srgb,#16a34a 14%,transparent);color:#16a34a}
+.det{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;margin:-4px 0 14px}
+.det dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;margin:0}.det dt{color:var(--mut)}.det dd{margin:0;font-weight:700;text-align:right}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lv{border-radius:20px;padding:16px;border:1px solid var(--bd);background:var(--card);position:relative}
+.lv .g{width:56px;height:56px}.lv b{display:block;font-size:17px;margin-top:6px}.lv p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.lv ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.lv.lock{opacity:.55}.lv.cur{box-shadow:0 0 0 2px var(--lv)}
+.favs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fav{display:flex;gap:12px;align-items:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:560px}
+.cal div{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--card);border:1px solid var(--bd)}
+.cal .h{background:transparent;border:0;color:var(--mut);font-size:12px;aspect-ratio:auto}
+.cal .x{background:var(--lv);color:var(--lvt);border-color:transparent}.cal .n{border:2px solid var(--brand);color:var(--brand)}
+.note{font-size:13px;color:var(--mut)}
+.up[hidden]{display:none!important}
+.up{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(5,12,20,.72);color:#fff;text-align:center;padding:20px}
+.up .gem{width:240px;height:240px;margin:0 auto;animation:pop 1.1s cubic-bezier(.2,1.4,.4,1)}
+.up h2{font-size:34px;margin:10px 0 4px}
+@keyframes pop{0%{transform:scale(.2) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.up .gem{animation:none}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.lvls,.favs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.lvcard{grid-template-columns:minmax(0,1fr);text-align:left}.gem{width:150px;height:150px;justify-self:center;order:-1}.lvls,.favs{grid-template-columns:minmax(0,1fr)}.ord{grid-template-columns:auto minmax(0,1fr)}.ord .p{grid-column:2;text-align:left}}
+</style>
+
+<header class="top"><div class="wrap">
+ <div class="logo">Crystal Clean</div>
+ <div class="demo">Демо — уровень клиента: <span id="lvbtns"></span></div>
+</div></header>
+
+<main class="wrap">
+ <section class="hero">
+  <div class="lvcard" id="lvcard">
+   <div>
+    <div class="hi">Здравствуйте, Мария</div>
+    <h1 id="lvname">Crystal</h1>
+    <span class="disc" id="lvdisc">Скидка 5%</span>
+    <div class="prog"><div class="bar"><i id="pbar"></i></div><p id="ptxt"></p></div>
+   </div>
+   <div class="gem" id="gem"></div>
+  </div>
+  <div class="side">
+   <div class="card next"><h3>Ближайшая уборка</h3>
+    <b>Суббота, 12 декабря · 10:00</b>
+    <div>Генеральная уборка · 64 м² · ул. Кнез Михаилова, 22</div>
+    <div class="row"><div class="av" style="background:#0e9fb3">А</div><div><b style="font-size:16px">Анна</b><span class="note">ваш любимый исполнитель</span></div></div>
+    <div class="btns"><button class="btn" data-msg="Перенос: система проверит, свободна ли Анна на новую дату">Перенести</button><button class="btn g" data-msg="Повтор заказа: те же услуги и адрес, выбираете только дату">Повторить прошлый</button><button class="btn g" data-msg="Обращение уходит администратору с привязкой к этому заказу">Написать по заказу</button></div>
+   </div>
+   <div class="stats" id="stats"></div>
+  </div>
+ </section>
+
+ <nav class="tabs" id="tabs">
+  <button class="on" data-t="orders">Мои заказы</button><button data-t="levels">Программа Crystal</button><button data-t="favs">Любимые исполнители</button><button data-t="cal">Календарь</button>
+ </nav>
+ <section class="pane" id="pane"></section>
+ <p class="note" style="padding-bottom:40px">Это демонстрация кабинета клиента с примерными данными. Переключите уровень вверху, чтобы увидеть, как меняется оформление и как клиент получает новый кристалл.</p>
+</main>
+<div class="up" id="up" hidden></div>
+
+<script>
+{
+const L=[
+ {n:"Новый клиент",need:0,disc:0,c1:"#e9eef3",c2:"#b9c6d1",t:"#0f1b2d",perks:["Скидка появится после 5 уборок"]},
+ {n:"Crystal",need:5,disc:5,c1:"#ffffff",c2:"#c9d3db",t:"#0f1b2d",perks:["Скидка 5% на все уборки"]},
+ {n:"Crystal Blue",need:10,disc:10,c1:"#d9f2ff",c2:"#5ec3f2",t:"#062a40",perks:["Скидка 10% на все уборки"]},
+ {n:"Sapphire Crystal",need:20,disc:15,c1:"#5d8bf4",c2:"#173da8",t:"#ffffff",perks:["Максимальная скидка 15%"]},
+ {n:"Emerald Crystal",need:30,disc:15,c1:"#4fd3a1",c2:"#0b7a55",t:"#ffffff",perks:["Приоритет при подборе исполнителя","Поздравление с днём рождения","Подарок в конце года"]},
+ {n:"Ruby Crystal",need:50,disc:15,c1:"#ff6b86",c2:"#a3122f",t:"#ffffff",perks:["Повышенный приоритет бронирования","Выбор предпочтительного исполнителя","Индивидуальный подарок"]},
+ {n:"Diamond Crystal",need:100,disc:15,c1:"#ffffff",c2:"#a9b4c7",t:"#0f1b2d",perks:["Максимальный приоритет","Личное сопровождение администрацией","Самый ценный подарок года"]}];
+const DONE=[0,7,14,26,38,63,104];
+const ORD=[
+ {d:"12",m:"дек",t:"Генеральная",a:"Кнез Михаилова, 22",s:"64 м²",w:"Анна",st:"Запланирован",p:180,up:1},
+ {d:"28",m:"ноя",t:"Поддерживающая",a:"Кнез Михаилова, 22",s:"64 м²",w:"Анна",st:"Выполнен",p:85,time:"10:05–13:20",rate:5},
+ {d:"14",m:"ноя",t:"Поддерживающая",a:"Кнез Михаилова, 22",s:"64 м²",w:"Милица",st:"Выполнен",p:85,time:"09:58–13:05",rate:5},
+ {d:"30",m:"окт",t:"Мытьё окон",a:"Булевар деспота Стефана, 7",s:"6 створок",w:"Анна",st:"Выполнен",p:60,time:"14:00–15:40",rate:4}];
+let lv=3,tab="orders",open=-1;
+const $=i=>document.getElementById(i);
+function gem(c1,c2,sz){return `<svg viewBox="0 0 200 200"><defs><linearGradient id="g${sz}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+<polygon points="100,12 168,62 142,178 58,178 32,62" fill="url(#g${sz})" stroke="rgba(255,255,255,.9)" stroke-width="3"/>
+<polygon points="100,12 132,62 100,178 68,62" fill="rgba(255,255,255,.28)"/><polygon points="32,62 168,62 100,92" fill="rgba(255,255,255,.35)"/>
+<polygon points="68,62 100,178 58,178 32,62" fill="rgba(0,0,0,.08)"/><polygon points="132,62 168,62 142,178 100,178" fill="rgba(0,0,0,.14)"/>
+<circle cx="74" cy="44" r="5" fill="#fff" opacity=".9"/></svg>`}
+function paint(){
+ const v=L[lv],nx=L[lv+1],st=document.documentElement.style;
+ st.setProperty("--lv",v.c2);st.setProperty("--lv2",v.c1);st.setProperty("--lvt",v.t);
+ $("lvname").textContent=v.n;$("lvdisc").textContent=v.disc?`Скидка ${v.disc}%`:"Скидка с 5-й уборки";
+ $("gem").innerHTML=gem(v.c1,v.c2,"h");
+ const d=DONE[lv];
+ if(nx){const pct=Math.round((d-v.need)/(nx.need-v.need)*100);$("pbar").style.width=pct+"%";$("ptxt").textContent=`${d} уборок · до «${nx.n}» осталось ${nx.need-d}`}
+ else{$("pbar").style.width="100%";$("ptxt").textContent=`${d} уборок · высший уровень Crystal Clean`}
+ const saved=Math.round(d*95*v.disc/100);
+ $("stats").innerHTML=`<div><b>${d}</b><span>уборок с нами</span></div><div><b>${Math.round(d*3.2)} ч</b><span>свободного времени</span></div><div><b>€${saved}</b><span>сэкономлено</span></div>`;
+ $("lvbtns").innerHTML=L.map((x,i)=>`<button class="${i==lv?"on":""}" data-l="${i}">${i==0?"0":i}</button>`).join("");
+ render();
+}
+function render(){
+ const v=L[lv];let h="";
+ if(tab=="orders"){h=ORD.map((o,i)=>{const fin=Math.round(o.p*(1-v.disc/100));return `<div class="ord" data-o="${i}"><div class="d">${o.d}<small>${o.m}</small></div><div><b>${o.t}</b> <span class="tag ${o.up?"":"done"}">${o.st}</span><div class="note">${o.a} · ${o.s} · исполнитель ${o.w}</div></div><div class="p">${v.disc?`<s>€${o.p}</s>`:""}€${fin}</div></div>`+(open==i?det(o,fin):"")}).join("")}
+ if(tab=="levels"){h=`<div class="lvls">`+L.slice(1).map((x,j)=>{const i=j+1;return `<div class="lv ${i>lv?"lock":""} ${i==lv?"cur":""}"><div class="g">${gem(x.c1,x.c2,"l"+i)}</div><b>${x.n}</b><p>${x.need} уборок · скидка ${x.disc}%</p><ul>${x.perks.map(p=>`<li>${p}</li>`).join("")}</ul></div>`}).join("")+`</div>`}
+ if(tab=="favs"){h=`<div class="favs">`+[["Анна","#0e9fb3",18,"58 ч"],["Милица","#7a5af8",6,"19 ч"],["Йована","#e0723b",3,"9 ч"]].map(f=>`<div class="card fav"><div class="av" style="background:${f[1]}">${f[0][0]}</div><div><b>${f[0]}</b><div class="note">${f[2]} уборок у вас · ${f[3]}</div></div></div>`).join("")+`</div><p class="note">При заказе можно выбрать любимого исполнителя — система проверит, свободен ли он на эту дату. Внутренний рейтинг и жалобы клиенту не показываются.</p>`}
+ if(tab=="cal"){const done=[3,7,14,21,28],next=[12,26];let c=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(x=>`<div class="h">${x}</div>`).join("");for(let i=0;i<1;i++)c+="<div></div>";for(let d=1;d<=31;d++)c+=`<div class="${done.includes(d)?"x":next.includes(d)?"n":""}">${d}</div>`;h=`<h3 style="margin:0 0 10px">Декабрь 2026</h3><div class="cal">${c}</div><p class="note">Цветом уровня — выполненные уборки, рамкой — предстоящие. Нажатие на день открывает карточку заказа.</p>`}
+ $("pane").innerHTML=h;
+}
+function det(o,fin){return `<div class="det"><dl><dt>Номер заказа</dt><dd>CC-${1040+ORD.indexOf(o)}</dd><dt>Тип уборки</dt><dd>${o.t}, ${o.s}</dd><dt>Адрес</dt><dd>${o.a}</dd><dt>Исполнитель</dt><dd>${o.w}</dd>${o.time?`<dt>Факт. время</dt><dd>${o.time}</dd>`:`<dt>Начало</dt><dd>10:00</dd>`}<dt>Стоимость</dt><dd>€${o.p}</dd><dt>Скидка Crystal</dt><dd>${L[lv].disc}%</dd><dt>Итого</dt><dd>€${fin}</dd><dt>Оплата</dt><dd>Картой онлайн</dd>${o.rate?`<dt>Ваша оценка</dt><dd>${"★".repeat(o.rate)}</dd>`:""}</dl><div class="btns">${o.up?`<button class="btn" data-msg="Перенос: проверяем свободных исполнителей на новую дату">Перенести</button><button class="btn g" data-msg="Отмена по правилам компании">Отменить</button>`:`<button class="btn" data-msg="Тот же заказ создан заново — выберите дату">Повторить</button><button class="btn g" data-msg="Электронный чек открывается здесь">Чек</button>`}</div></div>`}
+function levelUp(n){const v=L[n],u=$("up");u.innerHTML=`<div><div class="gem">${gem(v.c1,v.c2,"u")}</div><h2>Новый кристалл!</h2><p>Вы достигли уровня «${v.n}»${v.disc?` · скидка ${v.disc}%`:""}</p><button class="btn" id="upok">Отлично</button></div>`;u.hidden=false;$("upok").onclick=()=>u.hidden=true}
+function toast(t){const u=$("up");u.innerHTML=`<div class="card" style="max-width:360px;color:var(--ink)"><p style="margin:0 0 12px">${t}</p><button class="btn" id="upok">Понятно</button></div>`;u.hidden=false;$("upok").onclick=()=>u.hidden=true}
+document.addEventListener("click",e=>{
+ const l=e.target.closest("[data-l]");if(l){const n=+l.dataset.l,upg=n>lv;lv=n;paint();if(upg)levelUp(n);return}
+ const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;open=-1;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b==t));render();return}
+ const m=e.target.closest("[data-msg]");if(m){toast(m.dataset.msg);return}
+ const o=e.target.closest("[data-o]");if(o){open=open==+o.dataset.o?-1:+o.dataset.o;render()}
+});
+paint();
+}
+</script>
